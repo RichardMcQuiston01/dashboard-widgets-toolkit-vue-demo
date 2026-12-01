@@ -53,7 +53,7 @@ A Vite + Vue 3 + TypeScript + Tailwind CSS app built from render functions and
 `<script setup>` components. The dashboard shows:
 
 - All widget types, loaded with `useWidgets` so each card fills in as its data arrives.
-- Four pages with a page bar, customize mode, drag and drop, and swipe between pages.
+- Five pages with a page bar, customize mode, drag and drop, and swipe between pages.
 - An **API adapter** page: four cards (a table, a KPI, a bar list and an alert
   list) fed by one pretend orders API through the toolkit's `defineAdapter`. A
   `DataSource` in [`src/data/orderAdapters.ts`](./src/data/orderAdapters.ts)
@@ -66,6 +66,15 @@ A Vite + Vue 3 + TypeScript + Tailwind CSS app built from render functions and
   outage** makes the fixture answer 503, so refreshing one card shows the
   failed-refresh badge and keeps its last good data. `bindProviders` checks the
   widgets and providers fit together when the page loads.
+- A **Live feed** page: three cards (a table, a KPI and a bar list) kept up to
+  date by `WidgetStream`s from a pretend order feed that pushes ten orders a
+  second ([`src/data/liveFeed.ts`](./src/data/liveFeed.ts)). A stream is given
+  `emit`, `fail` and `status`; the toolkit never opens the connection. The
+  dashboard passes `streams`, `minIntervalMs: 1000` (each card repaints at most
+  once a second) and `onStreamStatus` (the status line above the cards).
+  **Simulate outage** drops the connection: the cards keep their last data with
+  the failed-refresh note, and the streams reconnect by themselves once the
+  outage is off.
 - Filters, the detail view (shareable in the URL) and CSV/SVG/PNG export.
 - Declared options, alternate views and clones through the Options dialog.
 - Themes (including `checkTheme` warnings), locales, light and dark mode.
