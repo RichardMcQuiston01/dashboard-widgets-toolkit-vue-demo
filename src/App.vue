@@ -22,6 +22,7 @@ import {
   type DetailExportRequest,
   type DetailLoader,
 } from '@richardmcquiston01/dashboard-widgets-toolkit/vue';
+import type { StreamStatus } from '@richardmcquiston01/dashboard-widgets-toolkit';
 import {
   computed,
   onBeforeUnmount,
@@ -40,6 +41,11 @@ import ToggleSwitch from './components/ToggleSwitch.vue';
 import WidgetBuilder from './components/WidgetBuilder.vue';
 import { statusBadge } from './components/status-badge';
 import { LAYOUT_SCOPE, PAGED_LAYOUT, layoutPersistence } from './data/layouts';
+import {
+  FEED_MESSAGES_PER_SECOND,
+  LIVE_MIN_INTERVAL_MS,
+  liveStreams,
+} from './data/liveFeed';
 import {
   buildTheme,
   readStoredThemeChoice,
@@ -114,6 +120,16 @@ const isAdmin = ref<boolean>(false);
 const isFilled = ref<boolean>(true);
 const showErrorDemo = ref<boolean>(false);
 const outage = ref<boolean>(false);
+// What the live feed's first card last reported through `onStreamStatus`.
+const feedStatus = ref<StreamStatus | null>(null);
+const FEED_STATUS_TEXT: Readonly<Record<StreamStatus, string>> = {
+  connected: 'connected',
+  reconnecting: 'connecting or reconnecting',
+  closed: 'closed',
+};
+function handleStreamStatus(key: string, status: StreamStatus): void {
+  if (key === 'live-orders') feedStatus.value = status;
+}
 const settingsOpen = ref<boolean>(false);
 const introTab = ref<TabId | undefined>(undefined);
 
@@ -248,6 +264,12 @@ const { widgets, refresh, release, gridRef } = useWidgets(
   shopContext,
   () => ({
     loadWhen: 'visible' as const,
+    // The Live feed page's cards are fed by streams (a key with a stream never
+    // calls its provider). The feed pushes ten messages a second;
+    // minIntervalMs shows at most one per second per card.
+    streams: liveStreams,
+    minIntervalMs: LIVE_MIN_INTERVAL_MS,
+    onStreamStatus: handleStreamStatus,
     optionValues: optionValues.value,
     viewValues: viewValues.value,
     filters: dashboardFilters,
@@ -271,7 +293,7 @@ function refreshData(): void {
   refresh();
 }
 
-// With four pages, a page two away from the one in view is released: its
+// With five pages, a page two away from the one in view is released: its
 // payloads are dropped and it loads again when the viewer returns to it.
 const pageInView = computed<string | undefined>(
   () => activePage.value ?? pageList(layout.value)[0]?.key
@@ -571,7 +593,7 @@ onBeforeUnmount(() => {
               <div class="grid gap-3 sm:grid-cols-2">
                 <ToggleSwitch
                   label="Pages"
-                  hint="Four pages with a page bar, or one page."
+                  hint="Five pages with a page bar, or one page."
                   :model-value="hasPages"
                   @update:model-value="togglePages"
                 />
@@ -587,7 +609,7 @@ onBeforeUnmount(() => {
                 />
                 <ToggleSwitch
                   label="Simulate outage"
-                  hint="Refreshing Revenue, Refund rate, Revenue by month or an API adapter card fails."
+                  hint="Refreshing Revenue, Refund rate, Revenue by month or an API adapter card fails, and the live feed drops."
                   :model-value="outage"
                   @update:model-value="toggleOutage"
                 />
@@ -648,6 +670,16 @@ onBeforeUnmount(() => {
             </label>
           </SettingsDialog>
 
+          <p
+            v-if="pageInView === 'live' && feedStatus !== null"
+            role="status"
+            class="mb-3 text-sm"
+          >
+            Live feed: {{ FEED_STATUS_TEXT[feedStatus] }} ({{
+              FEED_MESSAGES_PER_SECOND
+            }}
+            messages a second, shown once a second).
+          </p>
           <div :ref="setGridElement">
             <WidgetSettingsProvider
               :locale="localeOption.locale"
