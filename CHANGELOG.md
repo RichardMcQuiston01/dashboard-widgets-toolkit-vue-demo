@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+- A **Live feed** page (a fifth page): three cards fed by `WidgetStream`s from a
+  pretend order feed (`src/data/liveFeed.ts`) that pushes ten orders a second.
+  `useWidgets` gets `streams`, `minIntervalMs` (each card repaints at most once
+  a second) and `onStreamStatus` (a status line above the cards). Simulate
+  outage drops the feed; the cards keep their last data with the failed-refresh
+  note and reconnect on their own. The widgets have no providers, so
+  `bindProviders` is given only the widgets without streams.
+- Toolkit 0.40. Returning visitors whose layout was saved before this page
+  existed see the three new cards on the first page until they use Reset layout.
+
 ## 0.3.0
 
 - An **API adapter** page (a fourth page): four cards fed by one pretend orders

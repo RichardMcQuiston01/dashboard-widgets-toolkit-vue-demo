@@ -15,6 +15,7 @@ import {
 } from '@richardmcquiston01/dashboard-widgets-toolkit';
 
 import { setFixtureApiDown } from './fixtureApi';
+import { liveStreams, liveWidgetDefinitions, setFeedDown } from './liveFeed';
 import { apiProviders, apiWidgetDefinitions } from './orderAdapters';
 
 /** Context handed to every provider; the demo lets viewers change it. */
@@ -59,6 +60,7 @@ function channelShare(filters: Readonly<Record<string, unknown>>): number {
 
 export const widgetDefinitions: readonly WidgetDefinition[] = [
   ...apiWidgetDefinitions,
+  ...liveWidgetDefinitions,
   defineWidget({
     key: 'revenue',
     filters: ['channel'],
@@ -782,6 +784,7 @@ let simulatedOutage = false;
 export function setSimulatedOutage(active: boolean): void {
   simulatedOutage = active;
   setFixtureApiDown(active);
+  setFeedDown(active);
 }
 
 function withLatency(
@@ -808,10 +811,14 @@ function withLatency(
 // `bindProviders` checks that every widget has a provider and that an adapter
 // builds the kind its widget is, so a typo in a key fails here with a message
 // instead of showing an error card later.
-const boundProviders = bindProviders(widgetDefinitions, {
-  ...withLatency(baseProviders),
-  ...apiProviders,
-});
+// The live widgets are fed by streams, not providers, so they are left out.
+const boundProviders = bindProviders(
+  widgetDefinitions.filter(({ key }) => !Object.hasOwn(liveStreams, key)),
+  {
+    ...withLatency(baseProviders),
+    ...apiProviders,
+  }
+);
 if (!boundProviders.ok) throw new Error(boundProviders.error);
 
 export const widgetProviders: WidgetProviders<ShopContext> =

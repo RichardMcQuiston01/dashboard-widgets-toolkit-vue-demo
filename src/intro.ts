@@ -54,6 +54,14 @@ export const TAB_INTROS: Readonly<Record<TabId, TabIntro>> = {
           'Simulate outage makes the API answer 503; refresh one card to see the failed-refresh note and its last good data.',
         ],
       },
+      {
+        heading: 'Live feed page',
+        items: [
+          'Three cards are kept up to date by streams from a pretend order feed that pushes ten orders a second.',
+          'The dashboard shows each card at most once a second (minIntervalMs), and a status line says whether the feed is connected.',
+          'Simulate outage drops the connection: the cards keep their last data with a failed-refresh note until the feed reconnects. Leaving for a far-away page disconnects it.',
+        ],
+      },
     ],
   },
   builder: {
