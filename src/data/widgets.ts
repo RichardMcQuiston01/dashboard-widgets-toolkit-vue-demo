@@ -811,13 +811,15 @@ function withLatency(
 // `bindProviders` checks that every widget has a provider and that an adapter
 // builds the kind its widget is, so a typo in a key fails here with a message
 // instead of showing an error card later.
-// The live widgets are fed by streams, not providers, so they are left out.
+// The live widgets are fed by streams, not providers, so `streams` tells it
+// not to look for one.
 const boundProviders = bindProviders(
-  widgetDefinitions.filter(({ key }) => !Object.hasOwn(liveStreams, key)),
+  widgetDefinitions,
   {
     ...withLatency(baseProviders),
     ...apiProviders,
-  }
+  },
+  { streams: liveStreams }
 );
 if (!boundProviders.ok) throw new Error(boundProviders.error);
 
