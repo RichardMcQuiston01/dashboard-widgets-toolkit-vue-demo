@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Toolkit 0.40.1. `bindProviders` is given `{ streams: liveStreams }` instead of
+  a list with the stream-fed widgets filtered out.
+
 ## 0.4.0
 
 - A **Live feed** page (a fifth page): three cards fed by `WidgetStream`s from a
