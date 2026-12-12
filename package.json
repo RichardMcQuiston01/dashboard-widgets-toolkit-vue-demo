@@ -1,6 +1,6 @@
 {
   "name": "dashboard-widgets-toolkit-vue-demo",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "description": "Vue 3 demo for @richardmcquiston01/dashboard-widgets-toolkit.",
   "license": "Apache-2.0",
@@ -15,6 +15,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@richardmcquiston01/dashboard-widgets-sources": "^0.1.0",
     "@richardmcquiston01/dashboard-widgets-toolkit": "^0.40.1",
     "vue": "^3.5.45"
   },

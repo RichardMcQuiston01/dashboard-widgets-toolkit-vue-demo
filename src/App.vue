@@ -36,6 +36,7 @@ import {
 import DonateCard from './components/DonateCard.vue';
 import SettingsDialog from './components/SettingsDialog.vue';
 import TabList from './components/TabList.vue';
+import Transports from './components/Transports.vue';
 import ThemePicker from './components/ThemePicker.vue';
 import ToggleSwitch from './components/ToggleSwitch.vue';
 import WidgetBuilder from './components/WidgetBuilder.vue';
@@ -137,6 +138,7 @@ const introTab = ref<TabId | undefined>(undefined);
 
 const TABS: readonly { readonly id: TabId; readonly label: string }[] = [
   { id: 'dashboard', label: 'Interactive dashboard' },
+  { id: 'transports', label: 'Transports' },
   { id: 'builder', label: 'Widget Builder' },
 ];
 
@@ -719,6 +721,51 @@ onBeforeUnmount(() => {
               />
             </WidgetSettingsProvider>
           </div>
+        </section>
+      </div>
+
+      <div
+        id="panel-transports"
+        role="tabpanel"
+        aria-labelledby="tab-transports"
+        class="pt-6"
+        :hidden="activeTab !== 'transports'"
+      >
+        <section aria-labelledby="transports-heading">
+          <h2 id="transports-heading" class="sr-only">
+            {{ TAB_INTROS.transports.title }}
+          </h2>
+          <div class="mb-4 flex items-center gap-3">
+            <button
+              type="button"
+              :class="iconButtonClass"
+              aria-haspopup="dialog"
+              aria-label="About this page"
+              title="About this page"
+              @click="introTab = 'transports'"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5.5M12 7.6v.01" />
+              </svg>
+            </button>
+          </div>
+          <!-- Only mounted while shown, so leaving the tab disconnects. -->
+          <Transports
+            v-if="activeTab === 'transports'"
+            :context="shopContext"
+          />
         </section>
       </div>
 

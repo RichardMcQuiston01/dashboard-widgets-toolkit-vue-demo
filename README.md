@@ -75,6 +75,17 @@ A Vite + Vue 3 + TypeScript + Tailwind CSS app built from render functions and
   **Simulate outage** drops the connection: the cards keep their last data with
   the failed-refresh note, and the streams reconnect by themselves once the
   outage is off.
+- A **Transports** tab (`#transports`): three cards fed by `webSocketStream`,
+  `serverSentEventsStream` and `pollingStream`, and a table loaded through
+  `httpJsonSource` and `defineAdapter`, all from
+  [`@richardmcquiston01/dashboard-widgets-sources`](https://github.com/RichardMcQuiston01/dashboard-widgets-sources)
+  ([`src/data/transports.ts`](./src/data/transports.ts)). The page has no server,
+  so each transport is given a stand-in for the browser's `WebSocket`,
+  `EventSource` or `fetch` (the package takes them as options) that talks to a
+  pretend order server in the page; the parsing, reconnect with backoff and
+  status reports are the package's own. **Server down** drops every connection
+  and makes HTTP answer 503: the cards keep their last data with the
+  failed-refresh note and reconnect by themselves when it is switched off.
 - Filters, the detail view (shareable in the URL) and CSV/SVG/PNG export.
 - Declared options, alternate views and clones through the Options dialog.
 - Themes (including `checkTheme` warnings), locales, light and dark mode.

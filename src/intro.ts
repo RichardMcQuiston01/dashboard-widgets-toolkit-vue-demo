@@ -3,7 +3,7 @@
  * tab first shows (once per page load); the info button beside the tab's
  * controls opens it again.
  */
-export const TAB_IDS = ['dashboard', 'builder'] as const;
+export const TAB_IDS = ['dashboard', 'transports', 'builder'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
 export interface IntroSection {
@@ -60,6 +60,27 @@ export const TAB_INTROS: Readonly<Record<TabId, TabIntro>> = {
           'Three cards are kept up to date by streams from a pretend order feed that pushes ten orders a second.',
           'The dashboard shows each card at most once a second (minIntervalMs), and a status line says whether the feed is connected.',
           'Simulate outage drops the connection: the cards keep their last data with a failed-refresh note until the feed reconnects. Leaving for a far-away page disconnects it.',
+        ],
+      },
+    ],
+  },
+  transports: {
+    title: 'Transports',
+    lead: 'Live data from @richardmcquiston01/dashboard-widgets-sources, the companion package with the real transports, drawn by the Vue renderers.',
+    sections: [
+      {
+        heading: 'What is on the page',
+        items: [
+          'Three cards are fed by webSocketStream, serverSentEventsStream and pollingStream; the table is loaded through httpJsonSource and defineAdapter.',
+          'The page has no server, so each transport is given a stand-in for the browser’s WebSocket, EventSource or fetch (the package takes them as options) that talks to a pretend order server in the page. In your app you leave those options out.',
+          'The parsing, the reconnect with backoff and the status reports are the package’s own code.',
+        ],
+      },
+      {
+        heading: 'Server down',
+        items: [
+          'Drops every connection and makes HTTP answer 503: the cards keep their last data and say the refresh failed, and the status pills show reconnecting.',
+          'Switch it off and everything reconnects on its own. Leaving the tab disconnects the feeds.',
         ],
       },
     ],
