@@ -17,6 +17,24 @@ export interface TabIntro {
   readonly sections: readonly IntroSection[];
 }
 
+/** Most slides a carousel shows; sections are grouped to stay within it. */
+const MAX_SLIDES = 4;
+
+/** Groups sections into at most MAX_SLIDES slides, keeping their order. */
+export function groupSections(
+  sections: readonly IntroSection[]
+): IntroSection[][] {
+  const sectionsPerSlide: number = Math.max(
+    1,
+    Math.ceil(sections.length / MAX_SLIDES)
+  );
+  const slides: IntroSection[][] = [];
+  for (let start = 0; start < sections.length; start += sectionsPerSlide) {
+    slides.push(sections.slice(start, start + sectionsPerSlide));
+  }
+  return slides;
+}
+
 export const TAB_INTROS: Readonly<Record<TabId, TabIntro>> = {
   dashboard: {
     title: 'Interactive dashboard (Vue)',

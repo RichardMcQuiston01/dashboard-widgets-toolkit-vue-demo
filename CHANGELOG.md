@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Tab introduction dialogs page their sections as a carousel of at most four
+  slides, with previous/next arrows, dots and the Left/Right keys
+  (`src/components/IntroCarousel.vue`), matching the React demo.
+
 ## 0.5.0
 
 - A **Transports** tab: three cards fed by `webSocketStream`,
