@@ -63,6 +63,7 @@ import {
   widgetProviders,
   type ShopContext,
 } from './data/widgets';
+import IntroCarousel from './components/IntroCarousel.vue';
 import { INTRO_DELAY_MS, TAB_IDS, TAB_INTROS, type TabId } from './intro';
 
 type Theme = 'light' | 'dark';
@@ -824,21 +825,7 @@ onBeforeUnmount(() => {
       close-label="Close introduction"
       @close="introTab = undefined"
     >
-      <div
-        class="max-w-3xl space-y-4 text-sm text-slate-700 dark:text-slate-300"
-      >
-        <p class="text-base">{{ intro.lead }}</p>
-        <section v-for="section in intro.sections" :key="section.heading">
-          <h3
-            class="mb-1 text-sm font-semibold text-brand-700 dark:text-brand-200"
-          >
-            {{ section.heading }}
-          </h3>
-          <ul class="list-disc space-y-1 pl-5 marker:text-brand-400">
-            <li v-for="item in section.items" :key="item">{{ item }}</li>
-          </ul>
-        </section>
-      </div>
+      <IntroCarousel :key="introTab ?? 'closed'" :intro="intro" />
     </SettingsDialog>
 
     <footer class="bg-brand-900 text-sm text-brand-200">
